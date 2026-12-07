@@ -1,5 +1,5 @@
 import type { CategoryKey, OriginKey, Product, Supplier } from "@/lib/types";
-import type { L } from "@/i18n/config";
+import type { L, Locale } from "@/i18n/config";
 
 const K = {
   power: { en: "Power", ar: "القدرة" },
@@ -38,6 +38,13 @@ const unit = {
   pair: { en: "pair", ar: "زوج" },
   roll: { en: "roll", ar: "لفّة" },
 } satisfies Record<string, L>;
+
+/** Unit keys stored on requests (English) */
+export const UNIT_KEYS = Object.values(unit).map((u) => u.en);
+/** Localised label for a stored (English) unit key; unknown values pass through. */
+export function unitLabel(u: string, locale: Locale): string {
+  return Object.values(unit).find((x) => x.en === u)?.[locale] ?? u;
+}
 
 const pools: Record<CategoryKey, string[]> = {
   electronics: ["1505740420928-5e560c06d30e", "1498049794561-7780e7231661", "1523275335684-37898b6baf30", "1526170375885-4d8ecf77b99f", "1518770660439-4636190af475"],

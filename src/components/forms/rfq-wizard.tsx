@@ -8,6 +8,7 @@ import { useHydrated, useSession, useStore } from "@/lib/store";
 import { Button, ButtonLink, Field } from "@/components/ui/primitives";
 import { Honeypot, Segmented, SuccessCard, Toggle, emailOk } from "@/components/ui/form";
 import { destinations, destMap } from "@/lib/data/reference";
+import { UNIT_KEYS, unitLabel } from "@/lib/data/products";
 import { fmtNum, tx } from "@/i18n/config";
 import type { AccountType, DestKey, Incoterm, Mode, RequestItem } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -145,8 +146,8 @@ export function RfqWizard() {
                     </Field>
                     <Field label={t.common.unit} className="sm:col-span-2">
                       <select className="field" value={it.unit} onChange={(e) => setItems((x) => x.map((y, k) => (k === i ? { ...y, unit: e.target.value } : y)))}>
-                        {["piece", "set", "pair", "carton", "m²", "ton", "roll", "box"].map((u) => (
-                          <option key={u} value={u}>{u}</option>
+                        {UNIT_KEYS.map((u) => (
+                          <option key={u} value={u}>{unitLabel(u, locale)}</option>
                         ))}
                       </select>
                     </Field>
@@ -241,7 +242,7 @@ export function RfqWizard() {
                     {items.map((it, i) => (
                       <tr key={i} className="border-t border-ivory/6">
                         <td className="px-4 py-3">{it.name}{it.notes && <span className="block text-xs text-slate">{it.notes}</span>}</td>
-                        <td className="px-4 py-3 text-end tabular-nums">{fmtNum(it.qty, locale)} {it.unit}</td>
+                        <td className="whitespace-nowrap px-4 py-3 text-end tabular-nums">{fmtNum(it.qty, locale)} {unitLabel(it.unit, locale)}</td>
                       </tr>
                     ))}
                   </tbody>
